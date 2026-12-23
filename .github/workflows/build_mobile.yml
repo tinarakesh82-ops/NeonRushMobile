@@ -12,8 +12,9 @@ jobs:
           pip3 install --user --break-system-packages buildozer cython==0.29.36
       - name: Build Android APK
         run: |
-          export PATH=$PATH:~/.local/bin
-          yes | buildozer android debug
+          export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
+          export PATH=$JAVA_HOME/bin:$PATH:~/.local/bin
+          buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: NeonDropRush3D-Android-APK
