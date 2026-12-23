@@ -5,7 +5,7 @@ package.domain = org.neonrush
 source.dir = .
 source.include_exts = py,png,jpg,wav,ogg,json,ttf
 version = 1.0
-requirements = python3==3.11.6,pygame
+requirements = python3,pygame
 orientation = landscape
 fullscreen = 1
 android.permissions = INTERNET
@@ -15,6 +15,7 @@ android.sdk_path = /usr/local/lib/android/sdk
 android.ndk_path = /usr/local/lib/android/sdk/ndk/27.3.13750724
 android.skip_update = True
 android.accept_sdk_license = True
+p4a.branch = release-2024.01.21
 
 [buildozer]
 log_level = 2
