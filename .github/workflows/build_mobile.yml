@@ -12,6 +12,9 @@ jobs:
           pip3 install --user --break-system-packages buildozer cython==0.29.36
           sudo mkdir -p /usr/local/lib/android/sdk/tools/bin
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/* /usr/local/lib/android/sdk/tools/bin/
+          sudo mv /usr/local/bin/cmake /usr/local/bin/cmake.real
+          printf '#!/bin/sh\nexec /usr/local/bin/cmake.real -DCMAKE_POLICY_VERSION_MINIMUM=3.5 "$@"\n' | sudo tee /usr/local/bin/cmake
+          sudo chmod +x /usr/local/bin/cmake
       - name: Build Android APK
         run: |
           export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
