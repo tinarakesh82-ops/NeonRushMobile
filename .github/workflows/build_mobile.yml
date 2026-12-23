@@ -8,17 +8,15 @@ jobs:
       - name: Install Buildozer Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
-          pip3 install --user --break-system-packages buildozer cython==0.29.36
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev libffi-dev libssl-dev
+          sudo rm -f /usr/local/bin/cmake
+          pip3 install --user --break-system-packages buildozer cython==0.29.36 cmake==3.31.6
           sudo mkdir -p /usr/local/lib/android/sdk/tools/bin
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/* /usr/local/lib/android/sdk/tools/bin/
-          sudo mv /usr/local/bin/cmake /usr/local/bin/cmake.real
-          printf '#!/bin/sh\nexec /usr/local/bin/cmake.real -DCMAKE_POLICY_VERSION_MINIMUM=3.5 "$@"\n' | sudo tee /usr/local/bin/cmake
-          sudo chmod +x /usr/local/bin/cmake
       - name: Build Android APK
         run: |
           export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
-          export PATH=$JAVA_HOME/bin:$PATH:~/.local/bin
+          export PATH=$HOME/.local/bin:$JAVA_HOME/bin:$PATH
           buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
