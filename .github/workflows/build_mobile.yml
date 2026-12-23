@@ -18,7 +18,6 @@ jobs:
         run: |
           export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
           export PATH=$HOME/.local/bin:$JAVA_HOME/bin:$PATH
-          export CFLAGS="-I$PWD/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_21/python3/Include/cpython"
           buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
