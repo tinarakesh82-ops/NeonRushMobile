@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build iPhone / Web Package with Pygbag
+      - name: Build iPhone Web Package with Pygbag
         run: |
           pip3 install --user --break-system-packages pygbag
           export PATH=$PATH:~/.local/bin
