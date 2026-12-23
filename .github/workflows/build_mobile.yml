@@ -13,10 +13,12 @@ jobs:
           pip3 install --user --break-system-packages buildozer cython==0.29.36 cmake==3.31.6
           sudo mkdir -p /usr/local/lib/android/sdk/tools/bin
           sudo ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/* /usr/local/lib/android/sdk/tools/bin/
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/local/lib/android/sdk "ndk;25.2.9519653"
       - name: Build Android APK
         run: |
           export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
           export PATH=$HOME/.local/bin:$JAVA_HOME/bin:$PATH
+          export CFLAGS="-I$PWD/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_21/python3/Include/cpython"
           buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
