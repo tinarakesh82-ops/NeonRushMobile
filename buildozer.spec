@@ -5,7 +5,7 @@ package.domain = org.neonrush
 source.dir = .
 source.include_exts = py,png,jpg,wav,ogg,json,ttf
 version = 1.0
-requirements = python3,pygame
+requirements = python3,pygame==2.5.2
 orientation = landscape
 fullscreen = 1
 android.permissions = INTERNET
